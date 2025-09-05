@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thanks</title>
+  <style>
+    body{margin:0; font-family:Segoe UI,Roboto,Arial; background:#eef2f7; color:#0f172a}
+    .wrap{max-width:900px; margin:36px auto; padding:0 16px}
+    .panel{background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:28px;
+           box-shadow:0 10px 30px rgba(2,6,23,.08)}
+    h1{margin:0 0 10px; color:#1e3a8a}
+    p{margin:0 0 14px; color:#334155}
+    ul{margin:0 0 8px 22px}
+    a{color:#1d4ed8}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>Thanks for joining our list</h1>
+      <p>Here is the information that you entered:</p>
+      <ul id="summary"></ul>
+      <p><a href="index.html">Back to survey</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Lấy tham số từ URL
+    const q = new URLSearchParams(location.search);
+
+    const get = (k, def='') => q.get(k) ? q.get(k) : def;
+
+    // Checkbox: nếu không tick -> mặc định “No”
+    const yesNo = (k) => q.get(k) ? 'Yes' : 'No';
+
+    const items = [
+      ['First name', get('firstName')],
+      ['Last name', get('lastName')],
+      ['Email', get('email')],
+      ['Date of birth', get('dob')],
+      ['Heard about us', get('hear')],
+      ['Receive CDs offers', yesNo('offers')],
+      ['Receive email announcements', yesNo('email_promos')],
+      ['Preferred contact', get('contact')],
+    ];
+
+    const ul = document.getElementById('summary');
+    items.forEach(([label, value])=>{
+      const li = document.createElement('li');
+      li.textContent = `${label}: ${value || ''}`;
+      ul.appendChild(li);
+    });
+  </script>
+</body>
+</html>
